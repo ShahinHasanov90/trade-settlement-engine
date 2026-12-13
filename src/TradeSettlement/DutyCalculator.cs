@@ -2,7 +2,7 @@ namespace TradeSettlement;
 
 public sealed record DutyObligation(
     DeclarationLine Line,
-    Money CustomsValueLocal,
+    Money ImportValueLocal,
     Money AdValoremDuty,
     Money SpecificDuty,
     Money TotalDuty);
@@ -18,10 +18,10 @@ public sealed class DutyCalculator
         var obligations = new List<DutyObligation>(declaration.Lines.Count);
         foreach (var line in declaration.Lines)
         {
-            var customsValueLocal = ConvertToLocal(line.DeclaredValue, declaration.LocalCurrency, declaration.LodgementDate);
+            var importValueLocal = ConvertToLocal(line.DeclaredValue, declaration.LocalCurrency, declaration.LodgementDate);
 
             var adValorem = line.DutyRate.Type is DutyType.AdValorem or DutyType.Compound
-                ? customsValueLocal.Multiply(line.DutyRate.AdValoremPercent / 100m)
+                ? importValueLocal.Multiply(line.DutyRate.AdValoremPercent / 100m)
                 : Money.Zero(declaration.LocalCurrency);
 
             var specific = Money.Zero(declaration.LocalCurrency);
@@ -34,7 +34,7 @@ public sealed class DutyCalculator
 
             obligations.Add(new DutyObligation(
                 Line: line,
-                CustomsValueLocal: customsValueLocal,
+                ImportValueLocal: importValueLocal,
                 AdValoremDuty: adValorem,
                 SpecificDuty: specific,
                 TotalDuty: adValorem.Add(specific)));

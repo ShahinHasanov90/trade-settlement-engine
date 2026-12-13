@@ -14,7 +14,7 @@ public class DutyCalculatorTests
     }
 
     [Fact]
-    public void AdValorem_uses_customs_value_in_local_currency()
+    public void AdValorem_uses_import_value_in_local_currency()
     {
         var calc = NewCalculator();
         var line = new DeclarationLine(
@@ -30,7 +30,7 @@ public class DutyCalculatorTests
         var obligations = calc.Compute(decl);
 
         Assert.Single(obligations);
-        Assert.Equal(new Money(1700m, "AZN"), obligations[0].CustomsValueLocal);
+        Assert.Equal(new Money(1700m, "AZN"), obligations[0].ImportValueLocal);
         Assert.Equal(new Money(85m, "AZN"), obligations[0].AdValoremDuty);
         Assert.Equal(new Money(85m, "AZN"), obligations[0].TotalDuty);
     }
@@ -51,7 +51,7 @@ public class DutyCalculatorTests
 
         var obligations = calc.Compute(decl);
 
-        Assert.Equal(new Money(925m, "AZN"), obligations[0].CustomsValueLocal);
+        Assert.Equal(new Money(925m, "AZN"), obligations[0].ImportValueLocal);
         Assert.Equal(new Money(92.5m, "AZN"), obligations[0].AdValoremDuty);
         Assert.Equal(new Money(370m, "AZN"), obligations[0].SpecificDuty);
         Assert.Equal(new Money(462.5m, "AZN"), obligations[0].TotalDuty);
